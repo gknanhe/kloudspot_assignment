@@ -1,0 +1,47 @@
+import { useEffect, useRef } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { createSocket } from "../services/socket";
+import { matchesSite, normalizeAlert } from "../lib/alerts";
+import { addAlert } from "../redux/features/alerts/alertsSlice";
+import { setLiveOccupancy } from "../redux/features/overview/overviewSlice";
+
+
+
+
+export default function useRealtime() {
+
+    const dispatch = useDispatch();
+    const token = useSelector((state)=> state.auth.token);
+const site = useSelector((state) =>
+    state.sites.items.find((x) => x.siteId === state.sites.selectedSiteId)
+  );
+    // keep the latest site in a ref so changing site doesn't reconnect the socket
+  const siteRef = useRef(site);
+  siteRef.current = site;
+
+  useEffect(() => {
+    if(!token ) return;
+
+    const socket = createSocket(token);
+
+    socket.on("connect", () => console.log("socket connected", socket.id));
+    socket.on("connect_error", (err) => console.error("socket connect error", err.message || err));
+
+    socket.on("alert", (payload) => {
+      if (!matchesSite(payload, siteRef.current?.siteId)) return;
+      dispatch(addAlert(normalizeAlert(payload, siteRef.current)));
+    });
+
+    socket.on("live_occupancy",(payload)=>{
+        if (!matchesSite(payload, siteRef.current?.siteId)) return;
+        if (typeof payload.siteOccupancy === "number") {
+          dispatch(setLiveOccupancy(payload.siteOccupancy));
+        }
+        console.log("live occupancy", payload);
+    })
+
+
+    return () => socket.disconnect();
+  },[token, dispatch]);
+
+}

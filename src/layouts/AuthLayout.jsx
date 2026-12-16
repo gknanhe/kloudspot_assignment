@@ -1,9 +1,10 @@
 
 import { Navigate, Outlet } from "react-router";
+import { useSelector } from "react-redux";
 
 
 const AuthLayout = () => {
-    const isAuthenticated = false; // Replace with your authentication logic
+    const isAuthenticated = useSelector((state) => Boolean(state.auth.token));
     if(isAuthenticated) {
         return <Navigate to="/dashboard" replace />;
     }
