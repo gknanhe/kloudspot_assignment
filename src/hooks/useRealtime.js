@@ -42,8 +42,15 @@ const site = useSelector((state) =>
 
     socket.on("live_occupancy",(payload)=>{
         if (!matchesSite(payload, siteRef.current?.siteId)) return;
-        if (typeof payload.siteOccupancy === "number") {
-          dispatch(setLiveOccupancy(payload.siteOccupancy));
+        if (
+          typeof payload.siteOccupancy === "number" ||
+          (typeof payload.genderCount?.male === "number" &&
+            typeof payload.genderCount?.female === "number")
+        ) {
+          dispatch(setLiveOccupancy({
+            siteOccupancy: payload.siteOccupancy,
+            genderCount: payload.genderCount,
+          }));
         }
     })
 

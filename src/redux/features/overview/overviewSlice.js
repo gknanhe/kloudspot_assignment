@@ -69,9 +69,32 @@ const overviewSlice = createSlice({
         setDateRange(state, action) {
             state.dateRange = action.payload;
         },
-        // For the Socket.IO "live occupancy" event later
         setLiveOccupancy(state, action) {
-            if (state.data && state.dateRange === "Today") state.data.live.value = action.payload;
+            if (!state.data || state.dateRange !== "Today") return;
+
+            const { siteOccupancy, genderCount } = action.payload;
+            if (typeof siteOccupancy === "number") {
+                state.data.live.value = siteOccupancy;
+                const currentPoint = state.data.occupancy.series.find(
+                    (point) => point.time === state.data.occupancy.liveTime,
+                );
+                if (currentPoint) currentPoint.occupancy = siteOccupancy;
+                if (state.data.occupancy.liveBucket) {
+                    state.data.occupancy.liveBucket.avg = siteOccupancy;
+                }
+            }
+
+            if (typeof genderCount?.male === "number" && typeof genderCount?.female === "number") {
+                const total = genderCount.male + genderCount.female;
+                const malePercentage = total ? Math.round((genderCount.male / total) * 100) : 0;
+                const maleColor = state.data.demographics.split.find((item) => item.name === "Male")?.color ?? "#7fb3b0";
+                const femaleColor = state.data.demographics.split.find((item) => item.name === "Female")?.color ?? "#b2dfdb";
+
+                state.data.demographics.split = [
+                    { name: "Male", value: malePercentage, color: maleColor },
+                    { name: "Female", value: total ? 100 - malePercentage : 0, color: femaleColor },
+                ];
+            }
         },
     },
     extraReducers: (builder) => {
