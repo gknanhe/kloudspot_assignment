@@ -52,6 +52,14 @@ const authSlice = createSlice({
     status: "idle",
     error: null,
   },
+  reducers: {
+    sessionExpired(state) {
+      state.user = null;
+      state.token = null;
+      state.status = "idle";
+      state.error = null;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(login.pending, (state) => {
@@ -78,4 +86,5 @@ const authSlice = createSlice({
   },
 });
 
+export const { sessionExpired } = authSlice.actions;
 export default authSlice.reducer;

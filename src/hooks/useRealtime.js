@@ -4,6 +4,7 @@ import { createSocket } from "../services/socket";
 import { matchesSite, normalizeAlert } from "../lib/alerts";
 import { addAlert } from "../redux/features/alerts/alertsSlice";
 import { setLiveOccupancy } from "../redux/features/overview/overviewSlice";
+import { expireSession } from "../services/session";
 
 
 
@@ -25,7 +26,14 @@ const site = useSelector((state) =>
     const socket = createSocket(token);
 
     socket.on("connect", () => console.log("socket connected", socket.id));
-    socket.on("connect_error", (err) => console.error("socket connect error", err.message || err));
+    socket.on("connect_error", (err) => {
+      const message = `${err.message || ""} ${err.data?.message || ""}`;
+      if (/token.*(?:invalid|expired)|(?:invalid|expired).*token|jwt.*expired/i.test(message)) {
+        expireSession();
+        return;
+      }
+      console.error("socket connect error", err.message || err);
+    });
 
     socket.on("alert", (payload) => {
       if (!matchesSite(payload, siteRef.current?.siteId)) return;
@@ -37,7 +45,6 @@ const site = useSelector((state) =>
         if (typeof payload.siteOccupancy === "number") {
           dispatch(setLiveOccupancy(payload.siteOccupancy));
         }
-        console.log("live occupancy", payload);
     })
 
 

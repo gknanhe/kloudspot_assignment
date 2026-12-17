@@ -1,3 +1,5 @@
+import { expireSession } from "./session";
+
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "https://hiring-dev.internal.kloudspot.com/api";
 
@@ -30,14 +32,22 @@ export async function apiRequest(path, { method = "GET", body, token, siteId } =
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
-
+  
   const responseBody = await response.json().catch(() => null);
+
   const apiError =
     responseBody?.errorMessage ||
     responseBody?.data?.errorMessage ||
     responseBody?.message ||
     responseBody?.error;
   if (!response.ok || apiError) {
+    const errorMessage = String(apiError || "");
+    const tokenRejected =
+      response.status === 401 ||
+      /token.*(?:invalid|expired)|(?:invalid|expired).*token|jwt.*expired/i.test(errorMessage);
+    if (activeToken && path.split("?")[0] !== "/auth/login" && tokenRejected) {
+      expireSession();
+    }
     throw new Error(
       apiError || `Request failed (${response.status})`,
     );
