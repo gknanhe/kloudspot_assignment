@@ -9,6 +9,7 @@ import DemographicsChart from "../components/charts/DemographicsChart";
 import DemographicsDonut from "../components/charts/DemographicsDonut";
 import maleIcon from "../assets/icons/male.svg";
 import femaleIcon from "../assets/icons/female.svg";
+import LoadingOverlay from "../components/LoadingOverlay";
 const Card = ({ className = "", children }) => (
   <section className={`min-w-0 rounded-xl bg-white p-4 sm:p-5 ${className}`}>{children}</section>
 );
@@ -28,7 +29,8 @@ const Dashboard = () => {
   const dayName = dateRange === "Yesterday" ? "Yesterday’s" : "Today’s";
 
   return (
-    <div className="space-y-6">
+    <div className="relative min-h-[50vh]">
+      <div className="space-y-6">
       <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
         <h2 className="text-[20px] font-semibold text-slate-900">Overview</h2>
         <DateFilter value={dateRange} onChange={(v) => dispatch(setDateRange(v))} />
@@ -131,6 +133,8 @@ const Dashboard = () => {
     </Card>
   </div>
 </div>
+      </div>
+      {loading && <LoadingOverlay message="Loading dashboard..." />}
     </div>
   );
 };
