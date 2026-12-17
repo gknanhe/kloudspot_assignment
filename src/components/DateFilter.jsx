@@ -8,10 +8,11 @@ export default function DateFilter({ value = "Today", onChange }) {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="relative">
+    <div className="relative w-full sm:w-56">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex h-11 w-56 items-center gap-3 rounded-lg border border-slate-300 bg-white px-4 text-base text-slate-800"
+        aria-expanded={open}
+        className="flex h-11 w-full items-center gap-3 rounded-lg border border-slate-300 bg-white px-4 text-base text-slate-800"
       >
         <Calendar className="h-5 w-5" />
         {value}

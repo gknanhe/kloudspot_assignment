@@ -7,7 +7,7 @@ const severityStyle = {
   Low: "bg-[#00a67e]",
 };
 
-// alerts: [{ id, time, title, zone, severity }]. TODO: feed from the Socket.IO "alert" event.
+// alerts: [{ id, time, title, zone, severity }]. 
 export default function AlertsDrawer({ open, onClose, alerts }) {
   useEffect(() => {
     if (!open) return;

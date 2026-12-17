@@ -3,7 +3,7 @@ import authReducer from "./features/auth/authSlice";
 import sitesReducer, { setSelectedSite } from "./features/sites/sitesSlice";
 import overviewReducer from "./features/overview/overviewSlice";
 import alertsReducer from "./features/alerts/alertsSlice";
-
+import entriesReducer from "./features/entries/entriesSlice";
 
 const listenerMiddleware = createListenerMiddleware();
 listenerMiddleware.startListening({
@@ -15,7 +15,13 @@ listenerMiddleware.startListening({
 });
 
 export const store = configureStore({
-  reducer: { auth: authReducer, sites: sitesReducer, overview: overviewReducer, alerts: alertsReducer },
+  reducer: {
+    auth: authReducer, 
+    sites: sitesReducer, 
+    overview: overviewReducer, 
+    alerts: alertsReducer, 
+    entries: entriesReducer,
+  },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().prepend(listenerMiddleware.middleware),
 });

@@ -1,5 +1,6 @@
 import { Cell, Pie, PieChart, ResponsiveContainer } from "recharts";
-import { User } from "lucide-react";
+import maleIcon from "../../assets/icons/male.svg";
+import femaleIcon from "../../assets/icons/female.svg";
 
 // data: [{ name: "Male", value: 55, color }, { name: "Female", value: 45, color }]
 export default function DemographicsDonut({ data }) {
@@ -8,7 +9,7 @@ export default function DemographicsDonut({ data }) {
 
   return (
     <div>
-      <div className="relative mx-auto h-48 w-48">
+      <div className="relative mx-auto h-44 w-44 sm:h-48 sm:w-48">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
@@ -36,12 +37,12 @@ export default function DemographicsDonut({ data }) {
 
       <ul className="mt-4 space-y-2">
         {[
-          { item: male, label: "Males" },
-          { item: female, label: "Females" },
-        ].map(({ item, label }) =>
+          { item: male, label: "Males", icon: maleIcon },
+          { item: female, label: "Females", icon: femaleIcon },
+        ].map(({ item, label, icon }) =>
           item ? (
             <li key={label} className="flex items-center gap-3 text-sm font-medium text-slate-900">
-              <User className="h-5 w-5" style={{ color: item.color }} />
+              <img src={icon} alt="" className="h-5 w-auto" />
               {item.value}% {label}
             </li>
           ) : null

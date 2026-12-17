@@ -50,7 +50,7 @@ export default function Login() {
         >
         <Logo />
     </div>
-      <form onSubmit={handleSubmit} className="space-y-5 p-6">
+      <form onSubmit={handleSubmit} className="space-y-5 p-5 sm:p-6">
         <Field id="loginId" label="Log In *">
           <input
             id="loginId"

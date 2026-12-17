@@ -16,8 +16,8 @@ const AuthLayout = () => {
       />
       <div className="absolute inset-0 bg-black/55" />
 
-      <div className="relative flex min-h-screen flex-col items-center justify-center gap-10 px-6 py-10 lg:flex-row lg:justify-between lg:px-[11%]">
-        <h1 className="max-w-md text-3xl font-semibold leading-snug text-white">
+      <div className="relative flex min-h-screen flex-col items-center justify-center gap-6 px-4 py-8 sm:gap-10 sm:px-6 sm:py-10 lg:flex-row lg:justify-between lg:px-[11%]">
+        <h1 className="max-w-md text-center text-2xl font-semibold leading-snug text-white sm:text-3xl lg:text-left">
           Welcome to the <br />
           Crowd Management System
         </h1>

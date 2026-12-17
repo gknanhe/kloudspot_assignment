@@ -61,7 +61,7 @@ export default function SiteSelect({ sites, value, onChange, loading, disabled }
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label="Select site"
-        className={`flex h-10 min-w-[220px] max-w-[320px] items-center gap-2 rounded-lg border bg-white px-3 text-base text-slate-800 outline-none transition hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-[#009688]/20 disabled:opacity-60 ${
+        className={`flex h-10 w-full min-w-0 max-w-[320px] items-center gap-2 rounded-lg border bg-white px-3 text-base text-slate-800 outline-none transition hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-[#009688]/20 disabled:opacity-60 sm:min-w-[220px] ${
           open ? "border-[#009688]" : "border-slate-300"
         }`}
       >
@@ -74,7 +74,7 @@ export default function SiteSelect({ sites, value, onChange, loading, disabled }
         <ul
           role="listbox"
           aria-label="Sites"
-          className="absolute left-0 top-full z-30 mt-2 max-h-72 w-max min-w-full max-w-sm overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg"
+          className="absolute left-0 top-full z-30 mt-2 max-h-72 w-max min-w-full max-w-[calc(100vw-2rem)] overflow-y-auto rounded-lg border border-slate-200 bg-white py-1 shadow-lg sm:max-w-sm"
         >
           {sites.map((site, i) => {
             const isSelected = site.siteId === value;

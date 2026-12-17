@@ -2,13 +2,13 @@ import {
   Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from "recharts";
 
-const tick = { fill: "#475569", fontSize: 14 };
+const tick = { fill: "#475569", fontSize: 12 };
 
 export default function DemographicsChart({ data }) {
   return (
-    <div className="h-64">
+    <div className="h-56 min-w-0 sm:h-64">
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={data} margin={{ top: 10, right: 16, left: 8, bottom: 26 }}>
+        <AreaChart data={data} margin={{ top: 10, right: 4, left: 0, bottom: 22 }}>
           <defs>
             <linearGradient id="maleFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#7fb3b0" stopOpacity={0.2} />
@@ -22,7 +22,7 @@ export default function DemographicsChart({ data }) {
           <CartesianGrid stroke="#e5e7eb" strokeDasharray="3 3" />
           <XAxis
             dataKey="time"
-            interval={1}
+            interval="preserveStartEnd"
             tickLine={false}
             axisLine={{ stroke: "#cbd5e1" }}
             tick={tick}

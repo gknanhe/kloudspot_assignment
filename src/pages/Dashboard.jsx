@@ -7,8 +7,10 @@ import { fetchOverview, setDateRange } from "../redux/features/overview/overview
 import { formatDwell } from "../lib/overview";
 import DemographicsChart from "../components/charts/DemographicsChart";
 import DemographicsDonut from "../components/charts/DemographicsDonut";
+import maleIcon from "../assets/icons/male.svg";
+import femaleIcon from "../assets/icons/female.svg";
 const Card = ({ className = "", children }) => (
-  <section className={`rounded-xl bg-white p-4 sm:p-5 ${className}`}>{children}</section>
+  <section className={`min-w-0 rounded-xl bg-white p-4 sm:p-5 ${className}`}>{children}</section>
 );
 
 const Dashboard = () => {
@@ -27,7 +29,7 @@ const Dashboard = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
         <h2 className="text-[20px] font-semibold text-slate-900">Overview</h2>
         <DateFilter value={dateRange} onChange={(v) => dispatch(setDateRange(v))} />
       </div>
@@ -50,7 +52,7 @@ const Dashboard = () => {
               trend={data?.live.trend}
               note={data?.live.note}
             />
-            <span className="w-px bg-slate-200" />
+            <span className="h-px w-full bg-slate-200 sm:h-auto sm:w-px" />
             <StatBlock
               label={`${dayName} Footfall`}
               value={data ? data.footfall.value.toLocaleString("en-US") : "--"}
@@ -70,7 +72,7 @@ const Dashboard = () => {
         </div>
 
         <Card>
-          <div className="mb-1 flex items-center justify-between">
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
             <h4 className="text-base font-semibold text-slate-900">Overall Occupancy</h4>
             <span className="flex items-center gap-2 text-sm text-slate-500">
               <span className="h-2.5 w-2.5 rounded-full bg-teal-600" />
