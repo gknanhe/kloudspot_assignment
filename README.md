@@ -8,11 +8,11 @@ A responsive React dashboard for viewing site occupancy, visitor demographics, a
 
 | Login | Overview |
 | --- | --- |
-| ![Login](docs/login.png) | ![Overview](docs/overview.png) |
+| <img src="https://github.com/user-attachments/assets/b2e7c906-71da-4015-bee3-81bc583460ed" alt="Login screen" width="480" /> | <img src="https://github.com/user-attachments/assets/c4cfbeee-3fcd-4d60-af72-af24b7979e7f" alt="Overview dashboard" width="480" /> |
 
 | Crowd entries | Alerts |
 | --- | --- |
-| ![Crowd entries](docs/entries.png) | ![Alerts](docs/alerts.png) |
+| <img src="https://github.com/user-attachments/assets/c75461ab-1da5-41cc-8a6a-2150fec08062" alt="Crowd entries page" width="480" /> | <img src="https://github.com/user-attachments/assets/6cfc19e6-4b2f-456a-98fe-a9a7aca903f9" alt="Alerts drawer" width="480" /> |
 
 ## Features
 
